@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import { readMessages, writeMessages, type Message } from './fileDb';
 
 const app = express();
-const port = 8001; 
+const port = 8002; 
 
 app.use(cors());
 app.use(express.json());
@@ -34,7 +34,6 @@ app.post('/messages', async (req, res) => {
   const messages = await readMessages();
   const updated = [...messages, newMessage];
 
-  // массив по возрастанию времени (старые -> новые)
   updated.sort((a, b) => a.datetime.localeCompare(b.datetime));
 
   await writeMessages(updated);
